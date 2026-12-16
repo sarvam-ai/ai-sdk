@@ -103,6 +103,7 @@ export const chatChunkSchema = z.union([
 				index: z.number(),
 			}),
 		),
+		usage: chatResponseSchema.shape.usage,
 		x_sarvam: z
 			.object({
 				usage: z
