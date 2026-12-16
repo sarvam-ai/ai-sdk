@@ -375,16 +375,17 @@ export class SarvamChatLanguageModel implements LanguageModelV3 {
 							}
 						}
 
-						if (value.x_sarvam?.usage != null) {
+						const counts = value.usage ?? value.x_sarvam?.usage;
+						if (counts != null) {
 							usage = {
 								inputTokens: {
-									total: value.x_sarvam.usage.prompt_tokens ?? undefined,
+									total: counts.prompt_tokens ?? undefined,
 									noCache: undefined,
 									cacheRead: undefined,
 									cacheWrite: undefined,
 								},
 								outputTokens: {
-									total: value.x_sarvam.usage.completion_tokens ?? undefined,
+									total: counts.completion_tokens ?? undefined,
 									text: undefined,
 									reasoning: undefined,
 								},
