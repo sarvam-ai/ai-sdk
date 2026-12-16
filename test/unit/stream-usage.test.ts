@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { streamText } from "ai";
-import { SarvamChatLanguageModel } from "../src/chat/language-model";
+import { SarvamChatLanguageModel } from "@/chat/language-model";
 
 const usage = { prompt_tokens: 16, completion_tokens: 12, total_tokens: 28 };
 const zero = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
@@ -22,9 +22,7 @@ for (const [name, fields, expected] of [
 			},
 			{ choices: [], ...fields },
 		];
-		const body = chunks
-			.map((c) => "data: " + JSON.stringify(c) + "\n\n")
-			.join("");
+		const body = chunks.map((c) => `data: ${JSON.stringify(c)}\n\n`).join("");
 		const model = new SarvamChatLanguageModel(
 			"sarvam-105b",
 			{},
@@ -33,7 +31,7 @@ for (const [name, fields, expected] of [
 				url: () => "https://example.invalid/chat/completions",
 				headers: () => ({}),
 				fetch: async () =>
-					new Response(body + "data: [DONE]\n\n", {
+					new Response(`${body}data: [DONE]\n\n`, {
 						headers: { "Content-Type": "text/event-stream" },
 					}),
 			},
